@@ -54,3 +54,14 @@ entities:
     lines:
       - "38"
       - "41"
+
+
+# color per line
+type: custom:vienna-transport-card
+max_departures: 3
+line_colors:
+  - "71": "#e2001a"
+  - 74A: "#1f5fbf"
+entities:
+  - entity: sensor.wl_monitor_1212
+    type: bim
