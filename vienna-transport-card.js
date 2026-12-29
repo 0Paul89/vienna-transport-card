@@ -22,6 +22,9 @@ class ViennaTransportCard extends HTMLElement {
       max_departures: config.max_departures || 3,
       compact_mode: config.compact_mode || false,
       show_direction: config.show_direction !== false,
+      line_colors: Array.isArray(config.line_colors)
+        ? Object.assign({}, ...config.line_colors)
+        : config.line_colors || {},
       entities: config.entities.map(entity => 
         typeof entity === 'string' 
           ? { entity, type: 'bim' }
@@ -241,7 +244,7 @@ class ViennaTransportCard extends HTMLElement {
 
     return `
       <div class="departure-item">
-        <div class="line-number">${dep.line}</div>
+        <div class="line-number" data-line="${dep.line}">${dep.line}</div>
         <div class="departure-details">
           ${directionHtml}
         </div>
@@ -382,6 +385,10 @@ class ViennaTransportCard extends HTMLElement {
         min-width: 30px;
         text-align: center;
       }
+
+      ${Object.entries(this._config.line_colors)
+        .map(([line, color]) => `.line-number[data-line="${CSS.escape(line)}"] { background: ${color}; }`)
+        .join('\n      ')}
 
       .departure-item {
         display: grid;
